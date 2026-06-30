@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدولي اليومي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F3EE;
+  --bg2: #ECEAE3;
+  --surface: #FFFFFF;
+  --surface2: #F9F8F5;
+  --surface3: #F2F0EA;
+  --border: #E4E0D6;
+  --border2: #D4CFC3;
+  --text: #1E1C18;
+  --text2: #5C5750;
+  --text3: #9C9589;
+  --text4: #BDB8AE;
+
+  --emerald: #1A6B45;
+  --emerald2: #2D8A5E;
+  --emerald3: #4AAB7A;
+  --emerald-light: #EAF5EF;
+  --emerald-mid: #A8D8BC;
+
+  --gold: #A07820;
+  --gold2: #C49A2A;
+  --gold-light: #FBF6E6;
+  --gold-mid: #E8D08A;
+
+  --sapphire: #1E4E8C;
+  --sapphire-light: #EAF0FA;
+  --sapphire-mid: #9AB8E0;
+
+  --rose: #8C2840;
+  --rose-light: #FAE8ED;
+  --rose-mid: #DFA0B0;
+
+  --amethyst: #5C30A0;
+  --amethyst-light: #F0EAFA;
+
+  --teal: #186878;
+  --teal-light: #E6F4F6;
+
+  --orange: #C05818;
+  --orange-light: #FEF0E8;
+
+  --shadow-xs: 0 1px 2px rgba(30,28,24,.04);
+  --shadow-sm: 0 2px 6px rgba(30,28,24,.06), 0 1px 2px rgba(30,28,24,.04);
+  --shadow: 0 4px 16px rgba(30,28,24,.08), 0 1px 4px rgba(30,28,24,.04);
+  --shadow-md: 0 8px 28px rgba(30,28,24,.12), 0 2px 6px rgba(30,28,24,.06);
+  --shadow-glow: 0 0 0 3px rgba(26,107,69,.15);
+
+  --r: 16px;
+  --r-sm: 10px;
+  --r-xs: 6px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ─── HEADER ─── */
+.header {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(245,243,238,.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 820px; margin: 0 auto;
+  padding: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.header-logo {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald3) 100%);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; box-shadow: var(--shadow-sm);
+}
+.header-titles { line-height: 1.2; }
+.header-basmala { font-family: 'Amiri', serif; font-size: 11px; color: var(--text3); }
+.header-name { font-size: 17px; font-weight: 800; color: var(--text); }
+.header-btns { display: flex; gap: 8px; }
+.hbtn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 7px 13px;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--text2);
+  display: flex; align-items: center; gap: 5px;
+  transition: all .15s; box-shadow: var(--shadow-xs);
+}
+.hbtn:hover { background: var(--emerald-light); color: var(--emerald); border-color: var(--emerald-mid); }
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(145deg, #0F3D28 0%, #1A6B45 45%, #2D8A5E 80%, #1E5C38 100%);
+  padding: 28px 20px 32px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0; height: 32px;
+  background: var(--bg);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.hero-inner { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+.hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.hero-date-block { color: white; }
+.hero-day { font-size: 13px; font-weight: 600; opacity: .7; margin-bottom: 2px; letter-spacing: .5px; }
+.hero-date { font-size: 22px; font-weight: 900; line-height: 1.1; }
+.hero-hijri { font-family: 'Amiri', serif; font-size: 13px; opacity: .65; margin-top: 3px; }
+.hero-time-pill {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 99px; padding: 6px 16px;
+  color: white; font-size: 15px; font-weight: 800;
+  backdrop-filter: blur(8px); letter-spacing: 1px;
+}
+.hero-ring-row {
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.hero-ring-wrap { position: relative; flex-shrink: 0; }
+.hero-ring-svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255,255,255,.15); }
+.ring-fill { fill: none; stroke: #A8E6C4; stroke-linecap: round; transition: stroke-dashoffset .6s cubic-bezier(.4,0,.2,1); }
+.hero-ring-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: white;
+}
+.hero-ring-pct { font-size: 22px; font-weight: 900; line-height: 1; }
+.hero-ring-label { font-size: 9px; opacity: .7; margin-top: 2px; letter-spacing: .3px; }
+.hero-stats { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+.hstat {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--r-sm);
+  padding: 10px 14px; flex: 1; min-width: 80px;
+  text-align: center; backdrop-filter: blur(4px);
+}
+.hstat-n { font-size: 24px; font-weight: 900; color: white; line-height: 1; }
+.hstat-l { font-size: 10px; color: rgba(255,255,255,.65); margin-top: 3px; }
+.hero-msg {
+  margin-top: 16px; margin-bottom: 4px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-sm); padding: 10px 16px;
+  color: rgba(255,255,255,.9); font-size: 13px; font-weight: 600;
+  text-align: center;
+}
+
+/* ─── AYAH ─── */
+.ayah-wrap { max-width: 820px; margin: 20px auto 0; padding: 0 16px; }
+.ayah-card {
+  background: var(--gold-light);
+  border: 1px solid var(--gold-mid);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.ayah-card::before {
+  content: '❝'; font-size: 80px; font-family: serif;
+  position: absolute; top: -18px; right: 12px;
+  color: var(--gold-mid); opacity: .4; line-height: 1;
+}
+.ayah-text { font-family: 'Amiri', serif; font-size: 19px; color: var(--gold); line-height: 2.1; position: relative; }
+.ayah-ref { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+/* ─── DAY SPECIAL ─── */
+.day-special { max-width: 820px; margin: 12px auto 0; padding: 0 16px; display: none; }
+.day-special.show { display: block; }
+.ds-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.ds-head {
+  background: linear-gradient(135deg, var(--amethyst), #7A50C8);
+  padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px; color: white;
+}
+.ds-head-icon { font-size: 18px; }
+.ds-head-title { font-size: 14px; font-weight: 800; flex: 1; }
+.ds-head-day { font-size: 12px; opacity: .75; background: rgba(255,255,255,.15); padding: 2px 10px; border-radius: 99px; }
+.ds-body { background: white; border: 1px solid rgba(92,48,160,.15); border-top: none; }
+.ds-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s; cursor: default;
+}
+.ds-item:last-child { border-bottom: none; }
+.ds-item:hover { background: var(--amethyst-light); }
+.ds-item-time {
+  font-size: 11px; font-weight: 800; color: var(--amethyst);
+  background: var(--amethyst-light);
+  border-radius: var(--r-xs); padding: 3px 8px;
+  white-space: nowrap; flex-shrink: 0; min-width: 90px; text-align: center;
+}
+.ds-item-desc { font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* ─── FRIDAY KAHF ─── */
+.friday-kahf { max-width: 820px; margin: 12px auto 0; padding: 0 16px; display: none; }
+.friday-kahf.show { display: block; }
+.fk-card {
+  background: linear-gradient(135deg, #153A6A 0%, #1E5C99 100%);
+  border-radius: var(--r); padding: 14px 18px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.fk-icon { font-size: 30px; flex-shrink: 0; }
+.fk-text h3 { color: white; font-size: 15px; font-weight: 800; }
+.fk-text p { color: rgba(255,255,255,.7); font-size: 12px; margin-top: 3px; }
+
+/* ─── REVIEW TRACKER ─── */
+.review-wrap { max-width: 820px; margin: 16px auto 0; padding: 0 16px; }
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.review-head {
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap;
+}
+.review-head-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.review-pending-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 99px; transition: all .2s;
+}
+.review-pending-badge.ok { background: var(--emerald-light); color: var(--emerald); }
+.review-pending-badge.warn { background: var(--rose-light); color: var(--rose); }
+.review-alert {
+  margin: 10px 14px 0;
+  background: var(--rose-light); border: 1px solid var(--rose-mid);
+  border-radius: var(--r-sm); padding: 8px 12px;
+  font-size: 12px; font-weight: 600; color: var(--rose);
+  display: none;
+}
+.review-alert.show { display: flex; align-items: center; gap: 8px; }
+.review-grid { padding: 12px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 480px) { .review-grid { grid-template-columns: 1fr; } }
+.ri {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer; user-select: none;
+  transition: all .18s;
+  background: var(--surface);
+}
+.ri:hover { border-color: var(--emerald-mid); background: var(--emerald-light); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.ri.done { border-color: var(--emerald-mid); background: var(--emerald-light); }
+.ri.pending-item { border-color: var(--rose-mid); background: var(--rose-light); }
+.ri.pending-item.done { border-color: var(--emerald-mid); background: var(--emerald-light); }
+.ri-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: white; flex-shrink: 0;
+  transition: all .18s;
+}
+.ri.done .ri-check { background: var(--emerald); border-color: var(--emerald); }
+.ri.pending-item .ri-check { border-color: var(--rose-mid); }
+.ri.pending-item.done .ri-check { background: var(--emerald); border-color: var(--emerald); }
+.ri-label { font-size: 12px; font-weight: 700; flex: 1; color: var(--text); }
+.ri-tag {
+  font-size: 10px; font-weight: 800; padding: 2px 7px;
+  border-radius: 99px; flex-shrink: 0;
+}
+.ri-tag.today { background: var(--emerald-light); color: var(--emerald); }
+.ri-tag.accum { background: var(--rose-light); color: var(--rose); }
+
+/* ─── MAIN ─── */
+.main { max-width: 820px; margin: 0 auto; padding: 8px 16px 60px; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom: 6px; }
+.sec-label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 4px 8px;
+}
+.sec-icon-wrap {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+.sec-fajr { background: linear-gradient(135deg, #1A4A7A, #2D6FAA); }
+.sec-duha { background: linear-gradient(135deg, #A07820, #C89A30); }
+.sec-dhuhr { background: linear-gradient(135deg, #C05818, #E07A30); }
+.sec-asr { background: linear-gradient(135deg, #186878, #2A90A0); }
+.sec-maghrib { background: linear-gradient(135deg, #8C2840, #C04060); }
+.sec-isha { background: linear-gradient(135deg, #2A1A5A, #4A2A8A); }
+
+.sec-info { flex: 1; }
+.sec-title { font-size: 15px; font-weight: 800; transition: color .15s; }
+.sec-time { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.sec-progress-pill {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 99px;
+  background: var(--surface3); color: var(--text2);
+  transition: all .2s;
+}
+.sec-progress-pill.all-done { background: var(--emerald-light); color: var(--emerald); }
+.sec-tasks { display: flex; gap: 0; flex-direction: column; padding-bottom: 8px; }
+
+/* ─── TASK CARD ─── */
+.tc {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow .2s, border-color .2s;
+  margin-bottom: 2px;
+}
+.tc.all-done { border-color: var(--emerald-mid); background: linear-gradient(to left, var(--emerald-light), var(--surface)); }
+
+/* ── card header (name + badge + time) ── */
+.tc-head {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.tc.all-done .tc-head { background: var(--emerald-light); border-color: var(--emerald-mid); }
+
+.tc-head-check {
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 2px solid var(--border2);
+  flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white;
+  position: relative; overflow: hidden;
+  transition: all .2s;
+}
+.tc-head-check::after {
+  content: '';
+  position: absolute; inset: 0;
+  transform: scale(0); border-radius: 5px;
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+.tc.all-done .tc-head-check::after { transform: scale(1); }
+.tc-head-check-icon { position: relative; z-index: 1; display: none; font-size: 12px; }
+.tc.all-done .tc-head-check-icon { display: block; }
+
+/* type colors for head check */
+.tc[data-type="prayer"] .tc-head-check { border-color: var(--sapphire-mid); }
+.tc[data-type="prayer"] .tc-head-check::after { background: var(--sapphire); }
+.tc[data-type="dhikr"] .tc-head-check { border-color: var(--gold-mid); }
+.tc[data-type="dhikr"] .tc-head-check::after { background: var(--gold2); }
+.tc[data-type="quran"] .tc-head-check { border-color: var(--emerald-mid); }
+.tc[data-type="quran"] .tc-head-check::after { background: var(--emerald); }
+.tc[data-type="health"] .tc-head-check { border-color: #90C8A8; }
+.tc[data-type="health"] .tc-head-check::after { background: #1A8A4A; }
+.tc[data-type="task"] .tc-head-check { border-color: var(--border2); }
+.tc[data-type="task"] .tc-head-check::after { background: var(--text2); }
+
+.tc-head-info { flex: 1; min-width: 0; }
+.tc-head-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tc-name {
+  font-size: 14px; font-weight: 800; color: var(--text);
+}
+.tc.all-done .tc-name { color: var(--emerald); }
+
+.tc-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 99px; flex-shrink: 0;
+}
+.badge-prayer { background: var(--sapphire-light); color: var(--sapphire); }
+.badge-dhikr { background: var(--gold-light); color: var(--gold); }
+.badge-quran { background: var(--emerald-light); color: var(--emerald); }
+.badge-health { background: #E6F5EE; color: #1A7A4A; }
+.badge-task { background: var(--surface3); color: var(--text2); border: 1px solid var(--border); }
+.badge-special { background: var(--amethyst-light); color: var(--amethyst); }
+.badge-new { background: var(--orange-light); color: var(--orange); font-size: 9px; }
+
+.tc-time { font-size: 11px; color: var(--text3); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+.tc-mini-prog {
+  font-size: 10px; font-weight: 800; color: var(--text3);
+  background: var(--surface3); border-radius: 99px;
+  padding: 1px 7px; flex-shrink: 0; margin-top: 1px;
+  border: 1px solid var(--border);
+  transition: all .2s;
+}
+.tc.all-done .tc-mini-prog { background: var(--emerald-light); color: var(--emerald); border-color: var(--emerald-mid); }
+
+/* ── sub items list ── */
+.tc-subs { padding: 4px 0 6px; }
+
+.sub-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px;
+  cursor: pointer; user-select: none;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+  position: relative;
+}
+.sub-item:last-child { border-bottom: none; }
+.sub-item:hover { background: var(--surface2); }
+.sub-item.sub-done { background: var(--surface2); }
+.sub-item.sub-done:hover { background: var(--emerald-light); }
+
+/* left accent line by type */
+.sub-item::before {
+  content: '';
+  position: absolute; right: 0; top: 20%; bottom: 20%;
+  width: 3px; border-radius: 99px;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.sub-item.sub-done::before { opacity: 1; }
+.tc[data-type="prayer"] .sub-item::before { background: var(--sapphire); }
+.tc[data-type="dhikr"] .sub-item::before { background: var(--gold2); }
+.tc[data-type="quran"] .sub-item::before { background: var(--emerald); }
+.tc[data-type="health"] .sub-item::before { background: #1A8A4A; }
+.tc[data-type="task"] .sub-item::before { background: var(--text2); }
+
+.sub-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: white;
+  position: relative; overflow: hidden;
+  transition: all .2s;
+}
+.sub-check::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: 50%;
+  transform: scale(0);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.sub-item.sub-done .sub-check::after { transform: scale(1); }
+.sub-check-icon { position: relative; z-index: 1; display: none; }
+.sub-item.sub-done .sub-check-icon { display: block; }
+
+/* type colors for sub checks */
+.tc[data-type="prayer"] .sub-check { border-color: var(--sapphire-mid); }
+.tc[data-type="prayer"] .sub-check::after { background: var(--sapphire); }
+.tc[data-type="dhikr"] .sub-check { border-color: var(--gold-mid); }
+.tc[data-type="dhikr"] .sub-check::after { background: var(--gold2); }
+.tc[data-type="quran"] .sub-check { border-color: var(--emerald-mid); }
+.tc[data-type="quran"] .sub-check::after { background: var(--emerald); }
+.tc[data-type="health"] .sub-check { border-color: #90C8A8; }
+.tc[data-type="health"] .sub-check::after { background: #1A8A4A; }
+.tc[data-type="task"] .sub-check { border-color: var(--border2); }
+.tc[data-type="task"] .sub-check::after { background: var(--text2); }
+
+.sub-label {
+  font-size: 13px; font-weight: 600; color: var(--text); flex: 1; line-height: 1.4;
+}
+.sub-item.sub-done .sub-label {
+  text-decoration: line-through; color: var(--text3);
+}
+
+/* no-subs task — full card is clickable */
+.tc-solo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 14px;
+  cursor: pointer; transition: background .12s;
+}
+.tc-solo:hover { background: var(--surface2); }
+.tc-solo-check {
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 2px solid var(--border2); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white;
+  position: relative; overflow: hidden; transition: all .2s;
+}
+.tc-solo-check::after {
+  content: ''; position: absolute; inset: 0; border-radius: 5px;
+  transform: scale(0);
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1);
+}
+.tc.all-done .tc-solo-check::after { transform: scale(1); }
+.tc-solo-check-icon { position: relative; z-index: 1; display: none; }
+.tc.all-done .tc-solo-check-icon { display: block; }
+.tc[data-type="prayer"] .tc-solo-check { border-color: var(--sapphire-mid); }
+.tc[data-type="prayer"] .tc-solo-check::after { background: var(--sapphire); }
+.tc[data-type="dhikr"] .tc-solo-check { border-color: var(--gold-mid); }
+.tc[data-type="dhikr"] .tc-solo-check::after { background: var(--gold2); }
+.tc[data-type="quran"] .tc-solo-check { border-color: var(--emerald-mid); }
+.tc[data-type="quran"] .tc-solo-check::after { background: var(--emerald); }
+.tc.all-done .tc-solo-name { text-decoration: line-through; color: var(--text3); }
+.tc-solo-name { font-size: 14px; font-weight: 700; flex: 1; }
+
+/* ─── STREAK BAR ─── */
+.streak-wrap { max-width: 820px; margin: 12px auto 0; padding: 0 16px; }
+.streak-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-xs);
+}
+.streak-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.streak-title { font-size: 13px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.streak-num { font-size: 20px; font-weight: 900; color: var(--orange); }
+.streak-grid { display: flex; gap: 4px; flex-wrap: wrap; }
+.streak-day {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; cursor: default;
+  transition: transform .15s;
+}
+.streak-day:hover { transform: scale(1.1); }
+.streak-day.done { background: var(--emerald); color: white; }
+.streak-day.partial { background: var(--gold-light); color: var(--gold); border: 1px solid var(--gold-mid); }
+.streak-day.empty { background: var(--surface3); color: var(--text4); border: 1px solid var(--border); }
+.streak-day.today { box-shadow: 0 0 0 2px var(--emerald3); }
+
+/* ─── RESET BTN ─── */
+.reset-btn {
+  display: block; width: 100%;
+  margin: 16px 0 0;
+  background: none;
+  border: 2px dashed var(--border2);
+  border-radius: var(--r);
+  padding: 14px;
+  font-family: 'Cairo', sans-serif; font-size: 13px; font-weight: 700;
+  color: var(--text3); cursor: pointer;
+  transition: all .2s;
+}
+.reset-btn:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-light); }
+
+/* ─── MODAL ─── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,8,6,.45);
+  backdrop-filter: blur(4px);
+  z-index: 300; align-items: flex-start; justify-content: center;
+  padding: 16px; overflow-y: auto;
+}
+.overlay.show { display: flex; }
+.modal {
+  background: var(--surface); border-radius: var(--r);
+  width: 100%; max-width: 580px; margin: auto;
+  box-shadow: var(--shadow-md); overflow: hidden;
+  animation: modalIn .25s cubic-bezier(.34,1.3,.64,1);
+}
+@keyframes modalIn { from { opacity: 0; transform: scale(.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.modal-head {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald3) 100%);
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  color: white;
+}
+.modal-head h2 { font-size: 16px; font-weight: 800; }
+.modal-close {
+  background: rgba(255,255,255,.2); border: none; color: white;
+  border-radius: var(--r-xs); padding: 4px 10px; cursor: pointer;
+  font-size: 15px; font-family: 'Cairo', sans-serif; font-weight: 700;
+}
+.modal-close:hover { background: rgba(255,255,255,.3); }
+.modal-body { padding: 0; max-height: 78vh; overflow-y: auto; }
+
+.mtabs { display: flex; border-bottom: 1px solid var(--border); }
+.mtab {
+  flex: 1; padding: 12px 8px; text-align: center;
+  font-size: 12px; font-weight: 700; color: var(--text2);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all .15s; margin-bottom: -1px;
+}
+.mtab:hover { color: var(--emerald); background: var(--emerald-light); }
+.mtab.active { color: var(--emerald); border-bottom-color: var(--emerald); background: var(--emerald-light); }
+.mpanel { display: none; padding: 18px 20px; }
+.mpanel.active { display: block; }
+
+.sg { margin-bottom: 14px; }
+.sg label { display: block; font-size: 12px; font-weight: 800; color: var(--text2); margin-bottom: 5px; }
+.sg input, .sg textarea, .sg select {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: var(--r-sm);
+  font-family: 'Cairo', sans-serif; font-size: 13px; color: var(--text);
+  background: var(--surface); outline: none;
+  transition: border-color .15s, box-shadow .15s; resize: vertical;
+}
+.sg input:focus, .sg textarea:focus, .sg select:focus {
+  border-color: var(--emerald); box-shadow: var(--shadow-glow);
+}
+.sg-hint { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+.savebtn {
+  width: 100%; background: linear-gradient(135deg, var(--emerald), var(--emerald3));
+  color: white; border: none; border-radius: var(--r-sm);
+  padding: 11px; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 800;
+  cursor: pointer; margin-top: 6px; transition: opacity .15s, transform .1s;
+  box-shadow: var(--shadow-sm);
+}
+.savebtn:hover { opacity: .9; transform: translateY(-1px); }
+.savebtn:active { transform: translateY(0); }
+
+.tedit { border: 1px solid var(--border); border-radius: var(--r-sm); margin-bottom: 8px; overflow: hidden; }
+.tedit-head {
+  background: var(--surface2); padding: 9px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-size: 13px; font-weight: 700;
+  transition: background .12s;
+}
+.tedit-head:hover { background: var(--emerald-light); color: var(--emerald); }
+.tedit-body { display: none; padding: 14px; border-top: 1px solid var(--border); }
+.tedit.open .tedit-body { display: block; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--text); color: white;
+  padding: 10px 20px; border-radius: var(--r);
+  font-size: 13px; font-weight: 700;
+  z-index: 400; transition: transform .3s cubic-bezier(.34,1.3,.64,1);
+  pointer-events: none; white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── CONFETTI ─── */
+.confetti-piece {
+  position: fixed; width: 8px; height: 8px;
+  border-radius: 2px; pointer-events: none; z-index: 500;
+  animation: confettiFall 1.5s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ─── COMPLETION OVERLAY ─── */
+.complete-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,8,6,.5); backdrop-filter: blur(6px);
+  z-index: 350; align-items: center; justify-content: center; padding: 20px;
+}
+.complete-overlay.show { display: flex; }
+.complete-card {
+  background: var(--surface); border-radius: var(--r);
+  padding: 36px 32px; max-width: 380px; width: 100%;
+  text-align: center; box-shadow: var(--shadow-md);
+  animation: modalIn .35s cubic-bezier(.34,1.3,.64,1);
+}
+.complete-icon { font-size: 60px; margin-bottom: 16px; }
+.complete-title { font-size: 24px; font-weight: 900; color: var(--emerald); margin-bottom: 8px; }
+.complete-sub { font-size: 14px; color: var(--text2); line-height: 1.8; }
+.complete-close {
+  margin-top: 24px; background: linear-gradient(135deg, var(--emerald), var(--emerald3));
+  color: white; border: none; border-radius: var(--r-sm);
+  padding: 11px 32px; font-family: 'Cairo', sans-serif; font-size: 14px; font-weight: 800;
+  cursor: pointer; box-shadow: var(--shadow-sm);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 500px) {
+  .hero-ring-svg { width: 80px; height: 80px; }
+  .hero-ring-pct { font-size: 18px; }
+  .hstat-n { font-size: 20px; }
+  .hero-date { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">🌿</div>
+      <div class="header-titles">
+        <div class="header-basmala">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="header-name">جدولي اليومي</div>
+      </div>
+    </div>
+    <div class="header-btns">
+      <button class="hbtn" onclick="openSettings()">⚙️ إعدادات</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-date-block">
+        <div class="hero-day" id="heroDay"></div>
+        <div class="hero-date" id="heroDate"></div>
+        <div class="hero-hijri" id="heroHijri"></div>
+      </div>
+      <div class="hero-time-pill" id="heroTime">٠٠:٠٠</div>
+    </div>
+    <div class="hero-ring-row">
+      <div class="hero-ring-wrap">
+        <svg class="hero-ring-svg" width="90" height="90" viewBox="0 0 90 90">
+          <circle class="ring-bg" cx="45" cy="45" r="38" stroke-width="7"/>
+          <circle class="ring-fill" id="ringFill" cx="45" cy="45" r="38" stroke-width="7"
+            stroke-dasharray="238.76" stroke-dashoffset="238.76"/>
+        </svg>
+        <div class="hero-ring-center">
+          <div class="hero-ring-pct" id="ringPct">0%</div>
+          <div class="hero-ring-label">إنجاز</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n" id="statDone">0</div><div class="hstat-l">منجزة</div></div>
+        <div class="hstat"><div class="hstat-n" id="statLeft">0</div><div class="hstat-l">متبقية</div></div>
+        <div class="hstat"><div class="hstat-n" id="statTotal">0</div><div class="hstat-l">إجمالي</div></div>
+      </div>
+    </div>
+    <div class="hero-msg" id="heroMsg">بسم الله، ابدأ يومك بنية صالحة 🌟</div>
+  </div>
+</div>
+
+<!-- AYAH -->
+<div class="ayah-wrap">
+  <div class="ayah-card">
+    <div class="ayah-text" id="ayahText">« وَاذْكُر رَّبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَارِ »</div>
+    <div class="ayah-ref" id="ayahRef">سورة آل عمران - آية ٤١</div>
+  </div>
+</div>
+
+<!-- FRIDAY KAHF -->
+<div class="friday-kahf" id="fridayKahf">
+  <div class="fk-card">
+    <div class="fk-icon">📗</div>
+    <div class="fk-text">
+      <h3>الجمعة المباركة — سورة الكهف</h3>
+      <p>لا تنسَ قراءة سورة الكهف اليوم، نور بين الجمعتين 🤍</p>
+    </div>
+  </div>
+</div>
+
+<!-- DAY SPECIAL -->
+<div class="day-special" id="daySpecial">
+  <div class="ds-card">
+    <div class="ds-head">
+      <div class="ds-head-icon">✨</div>
+      <div class="ds-head-title">مواعيد اليوم الخاصة</div>
+      <div class="ds-head-day" id="dsDay"></div>
+    </div>
+    <div class="ds-body" id="dsItems"></div>
+  </div>
+</div>
+
+<!-- REVIEW TRACKER -->
+<div class="review-wrap">
+  <div class="review-card">
+    <div class="review-head">
+      <div class="review-head-title">📖 مراجعة السور اليومية</div>
+      <div class="review-pending-badge ok" id="reviewBadge">٠ متراكم</div>
+    </div>
+    <div class="review-alert" id="reviewAlert">⚠️ <span id="reviewAlertText"></span></div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+</div>
+
+<!-- STREAK -->
+<div class="streak-wrap">
+  <div class="streak-card">
+    <div class="streak-header">
+      <div class="streak-title">🔥 آخر ٢١ يوم</div>
+      <div>سلسلة: <span class="streak-num" id="streakNum">٠</span> يوم</div>
+    </div>
+    <div class="streak-grid" id="streakGrid"></div>
+  </div>
+</div>
+
+<!-- TASKS -->
+<div class="main" id="tasksMain"></div>
+
+<!-- RESET -->
+<div style="max-width:820px;margin:0 auto;padding:0 16px 40px;">
+  <button class="reset-btn" onclick="resetDay()">🔄 إعادة تعيين ليوم جديد</button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>⚙️ الإعدادات</h2>
+      <button class="modal-close" onclick="closeSettings()">✕ إغلاق</button>
+    </div>
+    <div class="modal-body">
+      <div class="mtabs">
+        <div class="mtab active" onclick="switchTab('general',this)">عام</div>
+        <div class="mtab" onclick="switchTab('tasks',this)">المهام</div>
+        <div class="mtab" onclick="switchTab('weekly',this)">الأسبوعي</div>
+      </div>
+      <div class="mpanel active" id="mp-general">
+        <div class="sg">
+          <label>⏰ وقت بداية اليوم (الفجر)</label>
+          <input type="time" id="sResetTime" value="04:30">
+          <div class="sg-hint">اليوم يتجدد عند هذا الوقت تلقائياً</div>
+        </div>
+        <div class="sg">
+          <label>📖 الآية اليومية</label>
+          <textarea id="sAyah" rows="2"></textarea>
+        </div>
+        <div class="sg">
+          <label>📍 مرجع الآية</label>
+          <input type="text" id="sAyahRef">
+        </div>
+        <button class="savebtn" onclick="saveGeneral()">💾 حفظ الإعدادات العامة</button>
+      </div>
+      <div class="mpanel" id="mp-tasks">
+        <div id="taskEditList"></div>
+        <button class="savebtn" onclick="saveTaskEdits()">💾 حفظ المهام</button>
+      </div>
+      <div class="mpanel" id="mp-weekly">
+        <div id="weeklyEditList"></div>
+        <button class="savebtn" onclick="saveWeekly()">💾 حفظ الجدول الأسبوعي</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLETE OVERLAY -->
+<div class="complete-overlay" id="completeOverlay">
+  <div class="complete-card">
+    <div class="complete-icon">🏆</div>
+    <div class="complete-title">أتممت يومك!</div>
+    <div class="complete-sub">ما شاء الله، أكملت جميع مهام اليوم<br>جزاك الله خيراً وبارك في يومك ✨</div>
+    <button class="complete-close" onclick="document.getElementById('completeOverlay').classList.remove('show')">شكراً 🤍</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DEFAULTS
+// ═══════════════════════════════════════════════════════════
+const SK = 'moo_daily_v4';
+
+function defaultWeekly() {
+  return {
+    6: [
+      { time: 'بعد الفجر', desc: 'تسميع للمعلمة أم يوسف' },
+      { time: '١:٠٠ - ٤:٠٠ م', desc: 'جلسة تسميع مع المعلمة أم يوسف' }
+    ],
+    0: [
+      { time: '٩:٠٠ - ١١:٠٠ ص', desc: 'تحفة الأطفال' },
+      { time: '١:٠٠ - ٢:٣٠ م', desc: 'الأستاذة منال' }
+    ],
+    2: [
+      { time: 'بعد الفجر', desc: 'تسميع للمعلمة أم يوسف' },
+      { time: '١٠:٠٠ - ١٢:٠٠ ص', desc: 'الأستاذة غادة — سورة آل عمران' },
+      { time: '٦:٣٠ - ٩:٠٠ م', desc: 'مدارسة سورة الأعراف' }
+    ],
+    3: [
+      { time: '٩:٠٠ - ١٠:٣٠ م', desc: 'تحفة الأطفال — الأستاذة نسرين' }
+    ],
+    4: [
+      { time: '١:٠٠ - ٣:٠٠ م', desc: 'سورة الأنعام — الأستاذة منال' }
+    ],
+    5: [
+      { time: '٨:٠٠ - ١٠:٠٠ ص', desc: 'الأستاذة صفاء — نور القرآن' },
+      { time: '١١:٠٠ - ١٢:٠٠ م', desc: 'تحفة الأطفال — الأستاذة مسك' }
+    ]
+  };
+}
+
+function defaultTasks() {
+  return [
+    // ── FAJR ──
+    { id:'t1', sec:'fajr', secTitle:'🌙 الفجر', secTime:'حوالي ٤:٣٠ - ٥:٠٠ ص', name:'صلاة الفجر', type:'prayer', badge:'صلاة', time:'حوالي ٤:٣٠ ص', subs:['أذان الفجر والاستيقاظ فوراً','سنة الفجر ركعتان قبل الصلاة','صلاة الفجر جماعةً أو في البيت'] },
+    { id:'t2', sec:'fajr', name:'أذكار الصباح', type:'dhikr', badge:'ذكر', time:'بعد الفجر مباشرةً', subs:['آية الكرسي (مرة)','سورة الإخلاص والمعوذتان (٣×)','سبحان الله وبحمده (١٠٠×)','الباقيات الصالحات (١٠×)','سيد الاستغفار (مرة)','أذكار الصباح كاملةً من كتاب الحصن'] },
+    { id:'t3', sec:'fajr', name:'حفظ نصف وجه', type:'quran', badge:'قرآن', time:'بعد أذكار الصباح', isNew:true, subs:['حفظ نصف وجه جديد من المقرر'] },
+    { id:'t4', sec:'fajr', name:'مراجعة السورتين', type:'quran', badge:'قرآن', time:'٦:٠٠ ص', isNew:true, isReview:true, subs:['مراجعة السورتين المقررتين من الحفظ الماضي','التأكد من الإتقان والتجويد'] },
+    { id:'t5', sec:'fajr', name:'تثبيت سورة كاملة', type:'quran', badge:'قرآن', time:'٨:٠٠ ص', isNew:true, subs:['تثبيت سورة كاملة من المحفوظات'] },
+    { id:'t6', sec:'fajr', name:'قراءة القرآن الكريم', type:'quran', badge:'قرآن', time:'بعد الفجر - أفضل وقت', subs:['قراءة حزب أو ربع جزء على الأقل (٢٠ د)','التدبر في آية واحدة ومعناها (٥ د)'] },
+    // ── DUHA ──
+    { id:'t7', sec:'duha', secTitle:'☀️ الضحى', secTime:'بعد شروق الشمس', name:'صلاة الضحى', type:'prayer', badge:'صلاة', time:'بعد الشروق بساعة', subs:['صلاة الضحى ٢ إلى ٨ ركعات'] },
+    { id:'t8', sec:'duha', name:'تدبر القرآن الكريم', type:'quran', badge:'قرآن', time:'فترة الضحى', isNew:true, subs:['اختر آية وتأمل معناها وتفسيرها','اكتب ما استفدته من التدبر'] },
+    { id:'t9', sec:'duha', name:'وقت القراءة والتعلم', type:'task', badge:'مقترح', time:'٩:٠٠ - ١١:٠٠ ص', isNew:true, subs:['قراءة كتاب دين أو تطوير ذات (٣٠ د)','تعلم شيء جديد يوتيوب أو بودكاست (٢٠ د)'] },
+    // ── DHUHR ──
+    { id:'t10', sec:'dhuhr', secTitle:'🌞 الظهر', secTime:'حوالي ١٢:٠٠ م', name:'صلاة الظهر', type:'prayer', badge:'صلاة', time:'حوالي ١٢:٠٠ م', subs:['سنة الظهر القبلية ٤ ركعات','صلاة الظهر ٤ ركعات','سنة الظهر البعدية ركعتان','تسبيح: سبحان الله ٣٣ • الحمد لله ٣٣ • الله أكبر ٣٤'] },
+    { id:'t11', sec:'dhuhr', name:'إنجاز المهام الكبيرة', type:'task', badge:'مقترح', time:'١:٠٠ - ٣:٠٠ م', isNew:true, subs:['تحديد أهم ٣ مهام لليوم وإنجازهم','تقنية البومودورو: ٢٥ دقيقة تركيز / ٥ راحة (×٣)'] },
+    // ── ASR ──
+    { id:'t12', sec:'asr', secTitle:'🌤️ العصر', secTime:'حوالي ٣:٣٠ - ٥:٠٠ م', name:'صلاة العصر', type:'prayer', badge:'صلاة', time:'حوالي ٣:٣٠ م', subs:['صلاة العصر ٤ ركعات في وقتها','تسبيح بعد الصلاة','استغفار (١٠٠×)'] },
+    { id:'t13', sec:'asr', name:'الرياضة والصحة', type:'health', badge:'صحة', time:'بعد العصر ٤:٣٠ م', isNew:true, subs:['مشي ٣٠ دقيقة أو رياضة خفيفة','شرب ٨ أكواب ماء طوال اليوم'] },
+    // ── MAGHRIB ──
+    { id:'t14', sec:'maghrib', secTitle:'🌆 المغرب', secTime:'عند الغروب', name:'صلاة المغرب', type:'prayer', badge:'صلاة', time:'عند الغروب', subs:['صلاة المغرب ٣ ركعات','سنة المغرب البعدية ركعتان','تسبيح بعد الصلاة'] },
+    { id:'t15', sec:'maghrib', name:'أذكار المساء', type:'dhikr', badge:'ذكر', time:'بعد المغرب مباشرةً', subs:['أذكار المساء كاملةً من كتاب الحصن','سيد الاستغفار مساءً (مرة)','الباقيات الصالحات (١٠×)','الصلاة على النبي ﷺ (١٠٠×)'] },
+    { id:'t16', sec:'maghrib', name:'وقت العائلة والتواصل', type:'task', badge:'مقترح', time:'٧:٠٠ - ٨:٠٠ م', isNew:true, subs:['وقت مع الأسرة أو الأصدقاء المقربين (٦٠ د)','الاتصال بأحد الوالدين أو الأقارب'] },
+    // ── ISHA ──
+    { id:'t17', sec:'isha', secTitle:'🌌 العشاء', secTime:'حوالي ٩:٠٠ م', name:'صلاة العشاء', type:'prayer', badge:'صلاة', time:'حوالي ٩:٠٠ م', subs:['صلاة العشاء ٤ ركعات','سنة العشاء البعدية ركعتان','الوتر قبل النوم','تسبيح بعد الصلاة'] },
+    { id:'t18', sec:'isha', name:'قراءة القرآن المسائية', type:'quran', badge:'قرآن', time:'قبل النوم', subs:['قراءة ربع جزء (١٥ د)','قراءة سورة الملك قبل النوم'] },
+    { id:'t19', sec:'isha', name:'المحاسبة اليومية', type:'task', badge:'مقترح', time:'قبل النوم ١٠ دقائق', isNew:true, subs:['كتابة ٣ أشياء تشكر الله عليها اليوم','ما أنجزته؟ وما ستحسنه غداً؟','النية لغد أفضل إن شاء الله'] },
+    { id:'t20', sec:'isha', name:'أذكار النوم', type:'dhikr', badge:'ذكر', time:'عند النوم', subs:['تسبيح فاطمة الزهراء (٣٣+٣٣+٣٤)','آية الكرسي والمعوذتان','دعاء النوم','النوم على وضوء قبل ١١ م'] }
+  ];
+}
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+let D = {};
+
+function load() {
+  try {
+    const s = localStorage.getItem(SK);
+    if (s) {
+      D = JSON.parse(s);
+      // patch new tasks
+      const def = defaultTasks();
+      const ids = (D.tasks||[]).map(t=>t.id);
+      def.forEach(dt => { if (!ids.includes(dt.id)) D.tasks.push(dt); });
+      if (!D.weekly) D.weekly = defaultWeekly();
+      if (!D.history) D.history = {};
+      if (!D.streakCount) D.streakCount = 0;
+    } else {
+      D = {
+        resetTime: '04:30',
+        ayah: '« وَاذْكُر رَّبَّكَ كَثِيرًا وَسَبِّحْ بِالْعَشِيِّ وَالْإِبْكَارِ »',
+        ayahRef: 'سورة آل عمران - آية ٤١',
+        lastResetDate: '',
+        done: {},
+        pending: 0,
+        history: {},
+        streakCount: 0,
+        tasks: defaultTasks(),
+        weekly: defaultWeekly()
+      };
+    }
+  } catch(e) {
+    D = { resetTime:'04:30', ayah:'« وَاذْكُر رَّبَّكَ كَثِيرًا »', ayahRef:'سورة آل عمران', lastResetDate:'', done:{}, pending:0, history:{}, streakCount:0, tasks:defaultTasks(), weekly:defaultWeekly() };
+  }
+}
+
+function save() { localStorage.setItem(SK, JSON.stringify(D)); }
+
+// ═══════════════════════════════════════════════════════════
+// DAY KEY
+// ═══════════════════════════════════════════════════════════
+function getDayKey() {
+  const now = new Date();
+  const [rh,rm] = (D.resetTime||'04:30').split(':').map(Number);
+  const reset = new Date(now); reset.setHours(rh,rm,0,0);
+  if (now < reset) { const y = new Date(now); y.setDate(y.getDate()-1); return y.toDateString(); }
+  return now.toDateString();
+}
+
+function checkReset() {
+  const key = getDayKey();
+  if (D.lastResetDate === key) return;
+  const prev = D.lastResetDate;
+  if (prev) {
+    D.history[prev] = { done: doneItems(), total: totalItems() };
+  }
+  // review accumulation — check if review task subs were all done
+  const revTask = D.tasks.find(t=>t.isReview);
+  const revDone = revTask ? isTaskDone(revTask) : false;
+  if (!revDone && D.lastResetDate) {
+    D.pending = (D.pending||0) + 2;
+  } else if (D.pending > 0) {
+    D.pending = Math.max(0, D.pending - 2);
+  }
+  D.done = {};
+  D._celebratedToday = false;
+  D.lastResetDate = key;
+  calcStreak();
+  save();
+}
+
+function calcStreak() {
+  const days = Object.keys(D.history).sort((a,b) => new Date(b)-new Date(a));
+  let streak = 0;
+  let check = new Date(); check.setDate(check.getDate()-1);
+  for (let i = 0; i < 60; i++) {
+    const k = check.toDateString();
+    const h = D.history[k];
+    if (h && h.done === h.total && h.total > 0) { streak++; check.setDate(check.getDate()-1); }
+    else break;
+  }
+  D.streakCount = streak;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+function toArabicNums(n) {
+  return String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+function padTwo(n) { return String(n).padStart(2,'0'); }
+
+function renderAll() {
+  renderHero();
+  renderAyah();
+  renderFriday();
+  renderDaySpecial();
+  renderReview();
+  renderStreak();
+  renderTasks();
+}
+
+let clockInterval;
+function startClock() {
+  function tick() {
+    const now = new Date();
+    const h = padTwo(now.getHours()), m = padTwo(now.getMinutes());
+    const el = document.getElementById('heroTime');
+    if (el) el.textContent = toArabicNums(h + ':' + m);
+  }
+  tick();
+  if (clockInterval) clearInterval(clockInterval);
+  clockInterval = setInterval(tick, 30000);
+}
+
+function renderHero() {
+  const now = new Date();
+  document.getElementById('heroDay').textContent = DAYS[now.getDay()];
+  document.getElementById('heroDate').textContent = `${now.getDate()} ${MONTHS_AR[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('heroHijri').textContent = getHijriApprox(now);
+  updateProgress();
+  startClock();
+}
+
+function getHijriApprox(d) {
+  // Rough Hijri conversion (approximate)
+  const jd = Math.floor((d/86400000) + 2440587.5);
+  const l = jd - 1948440 + 10632;
+  const n = Math.floor((l-1)/10631);
+  const l2 = l - 10631*n + 354;
+  const j = Math.floor((10985-l2)/5316)*Math.floor((50*l2)/17719) + Math.floor(l2/5670)*Math.floor((43*l2)/15238);
+  const l3 = l2 - Math.floor((30-j)/15)*Math.floor((17719*j)/50) - Math.floor(j/16)*Math.floor((15238*j)/43)+29;
+  const month = Math.floor((24*(l3+1))/709);
+  const day = l3 - Math.floor((709*month)/24);
+  const year = 30*n + j - 30;
+  const hijriMonths = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+  const mn = hijriMonths[month-1] || '';
+  return `${toArabicNums(day)} ${mn} ${toArabicNums(year)} هـ`;
+}
+
+function updateProgress() {
+  const total = totalItems();
+  const done = doneItems();
+  const pct = total ? Math.round(done/total*100) : 0;
+
+  document.getElementById('ringPct').textContent = toArabicNums(pct) + '%';
+  document.getElementById('statDone').textContent = toArabicNums(done);
+  document.getElementById('statLeft').textContent = toArabicNums(total - done);
+  document.getElementById('statTotal').textContent = toArabicNums(total);
+
+  const circ = 2 * Math.PI * 38;
+  const offset = circ - (pct/100)*circ;
+  document.getElementById('ringFill').style.strokeDashoffset = offset;
+
+  const msgs = [
+    [0,0,  'بسم الله، ابدأ يومك بنية صالحة 🌟'],
+    [1,15, 'خير بداية، كمّل ولا تتوقف 💪'],
+    [16,30,'ماشي كويس، ربنا يعينك 🌿'],
+    [31,50,'نصها تقريباً، أكمل بسم الله 🔥'],
+    [51,70,'أكتر من النص، يلا بسرعة! ⚡'],
+    [71,89,'قربت تخلص، لا تفتر 🏃'],
+    [90,99,'آخر خطوات، جاهد على نفسك 🎯'],
+    [100,100,'ما شاء الله! أتممت يومك 🏆✨']
+  ];
+  const msg = msgs.find(([lo,hi]) => pct >= lo && pct <= hi);
+  document.getElementById('heroMsg').textContent = msg ? msg[2] : '';
+
+  // Section progress pills
+  updateSectionPills();
+
+  // Check completion
+  if (pct === 100 && total > 0 && !D._celebratedToday) {
+    D._celebratedToday = true;
+    setTimeout(() => {
+      spawnConfetti();
+      document.getElementById('completeOverlay').classList.add('show');
+    }, 400);
+  }
+}
+
+function updateSectionPills() {
+  const sections = {};
+  D.tasks.forEach(t => {
+    if (!sections[t.sec]) sections[t.sec] = { total:0, done:0 };
+    const subs = t.subs||[];
+    if (subs.length === 0) {
+      sections[t.sec].total++;
+      if (D.done[t.id]) sections[t.sec].done++;
+    } else {
+      sections[t.sec].total += subs.length;
+      sections[t.sec].done += subs.filter((_,i) => !!D.done[subKey(t.id,i)]).length;
+    }
+  });
+  Object.entries(sections).forEach(([sec, {total, done}]) => {
+    const pill = document.querySelector(`.sec-pill-${sec}`);
+    if (pill) {
+      pill.textContent = toArabicNums(done) + '/' + toArabicNums(total);
+      pill.className = `sec-progress-pill sec-pill-${sec}${done===total?' all-done':''}`;
+    }
+  });
+}
+
+function renderAyah() {
+  document.getElementById('ayahText').textContent = D.ayah || '';
+  document.getElementById('ayahRef').textContent = D.ayahRef || '';
+}
+
+function renderFriday() {
+  const dow = new Date().getDay();
+  document.getElementById('fridayKahf').className = dow===5 ? 'friday-kahf show' : 'friday-kahf';
+}
+
+function renderDaySpecial() {
+  const dow = new Date().getDay();
+  const items = (D.weekly||{})[dow] || [];
+  const el = document.getElementById('daySpecial');
+  if (!items.length) { el.className = 'day-special'; return; }
+  el.className = 'day-special show';
+  document.getElementById('dsDay').textContent = DAYS[dow];
+  document.getElementById('dsItems').innerHTML = items.map(it => `
+    <div class="ds-item">
+      <div class="ds-item-time">${it.time}</div>
+      <div class="ds-item-desc">${it.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderReview() {
+  const pending = D.pending || 0;
+  const badge = document.getElementById('reviewBadge');
+  badge.textContent = toArabicNums(pending) + ' متراكم';
+  badge.className = 'review-pending-badge ' + (pending > 0 ? 'warn' : 'ok');
+
+  const alert = document.getElementById('reviewAlert');
+  if (pending > 0) {
+    alert.className = 'review-alert show';
+    document.getElementById('reviewAlertText').textContent = `عندك ${toArabicNums(pending)} سور متراكمة من أيام سابقة`;
+  } else {
+    alert.className = 'review-alert';
+  }
+
+  const total = 2 + pending;
+  const grid = document.getElementById('reviewGrid');
+  let html = '';
+  for (let i = 0; i < Math.min(total, 10); i++) {
+    const key = `rv_${i}`;
+    const done = !!D.done[key];
+    const isAccum = i >= 2;
+    html += `<div class="ri${done?' done':''}${isAccum?' pending-item':''}" onclick="toggleReview('${key}')">
+      <div class="ri-check">${done?'✓':''}</div>
+      <div class="ri-label">سورة ${toArabicNums(i+1)}</div>
+      <div class="ri-tag ${isAccum?'accum':'today'}">${isAccum?'متراكم':'اليوم'}</div>
+    </div>`;
+  }
+  if (total > 10) html += `<div style="grid-column:1/-1;text-align:center;font-size:12px;color:var(--rose);padding:8px;font-weight:700">+ ${toArabicNums(total-10)} سور أخرى</div>`;
+  grid.innerHTML = html;
+}
+
+function toggleReview(key) {
+  D.done[key] = !D.done[key];
+  save();
+  renderReview();
+  updateProgress();
+}
+
+function renderStreak() {
+  const grid = document.getElementById('streakGrid');
+  document.getElementById('streakNum').textContent = toArabicNums(D.streakCount || 0);
+  let html = '';
+  const today = new Date();
+  for (let i = 20; i >= 0; i--) {
+    const d = new Date(today); d.setDate(d.getDate() - i);
+    const k = d.toDateString();
+    const isToday = i === 0;
+    const h = D.history[k];
+    let cls = 'empty', label = '';
+    if (isToday) { cls = 'today'; label = 'اليوم'; }
+    else if (h) {
+      const pct = h.total > 0 ? h.done/h.total : 0;
+      if (pct === 1) cls = 'done';
+      else if (pct > 0) cls = 'partial';
+    }
+    const dayAr = ['أح','اث','ث','أر','خ','ج','س'][d.getDay()];
+    html += `<div class="streak-day ${cls}" title="${k}">${isToday ? '🔸' : dayAr}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER TASKS
+// ═══════════════════════════════════════════════════════════
+const SEC_COLORS = { fajr:'sec-fajr', duha:'sec-duha', dhuhr:'sec-dhuhr', asr:'sec-asr', maghrib:'sec-maghrib', isha:'sec-isha' };
+const BADGE_CLS = { prayer:'badge-prayer', dhikr:'badge-dhikr', quran:'badge-quran', health:'badge-health', task:'badge-task', special:'badge-special' };
+
+// sub-item key: `${taskId}_s${index}`
+function subKey(tid, i) { return `${tid}_s${i}`; }
+
+// a task is "all done" when all its subs are checked (or if no subs, the task itself)
+function isTaskDone(task) {
+  if (!task.subs || task.subs.length === 0) return !!D.done[task.id];
+  return task.subs.every((_, i) => !!D.done[subKey(task.id, i)]);
+}
+
+// total checkable items across all tasks (for progress)
+function totalItems() {
+  return D.tasks.reduce((acc, t) => acc + Math.max(1, (t.subs||[]).length), 0);
+}
+function doneItems() {
+  return D.tasks.reduce((acc, t) => {
+    if (!t.subs || t.subs.length === 0) return acc + (D.done[t.id] ? 1 : 0);
+    return acc + t.subs.filter((_, i) => !!D.done[subKey(t.id, i)]).length;
+  }, 0);
+}
+
+function renderTasks() {
+  const container = document.getElementById('tasksMain');
+  const sections = {}, order = [];
+  D.tasks.forEach(t => {
+    if (!sections[t.sec]) { sections[t.sec] = { title:'', time:'', tasks:[] }; order.push(t.sec); }
+    if (t.secTitle) { sections[t.sec].title = t.secTitle; sections[t.sec].time = t.secTime||''; }
+    sections[t.sec].tasks.push(t);
+  });
+
+  let html = '';
+  order.forEach(sec => {
+    const s = sections[sec];
+    if (!s.title) return;
+    const icon = s.title.split(' ')[0];
+    const titleText = s.title.substring(s.title.indexOf(' ')+1);
+    const colorCls = SEC_COLORS[sec] || '';
+    const secDoneItems = s.tasks.reduce((a, t) => a + (t.subs||[]).filter((_,i)=>!!D.done[subKey(t.id,i)]).length + ((!t.subs||!t.subs.length)&&D.done[t.id]?1:0), 0);
+    const secTotalItems = s.tasks.reduce((a, t) => a + Math.max(1,(t.subs||[]).length), 0);
+    const secAllDone = secDoneItems === secTotalItems;
+
+    html += `<div class="section" id="sec_${sec}">
+      <div class="sec-label">
+        <div class="sec-icon-wrap ${colorCls}">${icon}</div>
+        <div class="sec-info">
+          <div class="sec-title">${titleText}</div>
+          <div class="sec-time">${s.time}</div>
+        </div>
+        <div class="sec-progress-pill sec-pill-${sec}${secAllDone?' all-done':''}">${toArabicNums(secDoneItems)}/${toArabicNums(secTotalItems)}</div>
+      </div>
+      <div class="sec-tasks">`;
+
+    s.tasks.forEach(task => {
+      const hasSubs = task.subs && task.subs.length > 0;
+      const allDone = isTaskDone(task);
+      const bc = BADGE_CLS[task.type] || 'badge-task';
+
+      if (!hasSubs) {
+        // Solo card — single checkbox
+        html += `<div class="tc${allDone?' all-done':''}" data-type="${task.type}" id="tc_${task.id}">
+          <div class="tc-solo" onclick="toggleSolo('${task.id}')">
+            <div class="tc-solo-check">
+              <span class="tc-solo-check-icon">✓</span>
+            </div>
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tc-solo-name">${task.name}</span>
+                ${task.isNew?'<span class="tc-badge badge-new">✦ جديد</span>':''}
+                <span class="tc-badge ${bc}">${task.badge}</span>
+              </div>
+              <div class="tc-time">⏱ ${task.time||''}</div>
+            </div>
+          </div>
+        </div>`;
+      } else {
+        const doneSubs = task.subs.filter((_,i) => !!D.done[subKey(task.id,i)]).length;
+        html += `<div class="tc${allDone?' all-done':''}" data-type="${task.type}" id="tc_${task.id}">
+          <div class="tc-head">
+            <div class="tc-head-check">
+              <span class="tc-head-check-icon">✓</span>
+            </div>
+            <div class="tc-head-info">
+              <div class="tc-head-top">
+                <span class="tc-name">${task.name}</span>
+                ${task.isNew?'<span class="tc-badge badge-new">✦ جديد</span>':''}
+                <span class="tc-badge ${bc}">${task.badge}</span>
+                <span class="tc-mini-prog">${toArabicNums(doneSubs)}/${toArabicNums(task.subs.length)}</span>
+              </div>
+              <div class="tc-time">⏱ ${task.time||''}</div>
+            </div>
+          </div>
+          <div class="tc-subs">
+            ${task.subs.map((sub, i) => {
+              const sk = subKey(task.id, i);
+              const sdone = !!D.done[sk];
+              return `<div class="sub-item${sdone?' sub-done':''}" id="si_${sk}" onclick="toggleSub('${task.id}',${i})">
+                <div class="sub-check">
+                  <span class="sub-check-icon">✓</span>
+                </div>
+                <span class="sub-label">${sub}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+    });
+
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+function toggleSolo(id) {
+  D.done[id] = !D.done[id];
+  save();
+  const card = document.getElementById('tc_' + id);
+  if (card) card.className = `tc${D.done[id]?' all-done':''}` + (card.dataset.type ? ` ` : '');
+  // rebuild card class properly
+  const task = D.tasks.find(t=>t.id===id);
+  if (card && task) card.className = `tc${D.done[id]?' all-done':''}`;
+  // keep data-type
+  if (card) card.setAttribute('data-type', task ? task.type : '');
+  updateProgress();
+}
+
+function toggleSub(taskId, subIdx) {
+  const sk = subKey(taskId, subIdx);
+  D.done[sk] = !D.done[sk];
+  save();
+
+  // update sub-item visually
+  const si = document.getElementById('si_' + sk);
+  if (si) si.className = `sub-item${D.done[sk]?' sub-done':''}`;
+
+  // check if all subs done → mark card done
+  const task = D.tasks.find(t=>t.id===taskId);
+  if (!task) return;
+  const allDone = isTaskDone(task);
+  const card = document.getElementById('tc_' + taskId);
+  if (card) {
+    card.className = `tc${allDone?' all-done':''}`;
+    card.setAttribute('data-type', task.type);
+    // update mini progress
+    const doneSubs = (task.subs||[]).filter((_,i) => !!D.done[subKey(taskId,i)]).length;
+    const prog = card.querySelector('.tc-mini-prog');
+    if (prog) {
+      prog.textContent = toArabicNums(doneSubs) + '/' + toArabicNums((task.subs||[]).length);
+      prog.className = `tc-mini-prog${allDone?' all-done':''}`;
+    }
+  }
+
+  updateProgress();
+  updateSectionPills();
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESET
+// ═══════════════════════════════════════════════════════════
+function resetDay() {
+  if (!confirm('إعادة تعيين اليوم؟ سيتم مسح إنجازات اليوم الحالي.')) return;
+  const revTask = D.tasks.find(t=>t.isReview);
+  const revDone = revTask ? isTaskDone(revTask) : false;
+  if (!revDone) D.pending = (D.pending||0) + 2;
+  D.done = {};
+  D._celebratedToday = false;
+  D.lastResetDate = getDayKey();
+  save();
+  showToast('🔄 يوم جديد بسم الله!');
+  renderAll();
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════════════════════
+function spawnConfetti() {
+  const colors = ['#1A6B45','#C49A2A','#1E4E8C','#8C2840','#5C30A0','#C05818'];
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'confetti-piece';
+      el.style.cssText = `left:${Math.random()*100}vw;top:-10px;background:${colors[~~(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${1+Math.random()*1.5}s;animation-delay:${Math.random()*.5}s;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2500);
+    }, i * 30);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════
+function openSettings() {
+  document.getElementById('sResetTime').value = D.resetTime || '04:30';
+  document.getElementById('sAyah').value = D.ayah || '';
+  document.getElementById('sAyahRef').value = D.ayahRef || '';
+  buildTaskEdits();
+  buildWeeklyEdits();
+  document.getElementById('overlay').classList.add('show');
+}
+function closeSettings() { document.getElementById('overlay').classList.remove('show'); }
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.mpanel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('mp-'+tab).classList.add('active');
+}
+
+function saveGeneral() {
+  D.resetTime = document.getElementById('sResetTime').value;
+  D.ayah = document.getElementById('sAyah').value;
+  D.ayahRef = document.getElementById('sAyahRef').value;
+  save(); renderAyah(); showToast('✅ تم الحفظ');
+}
+
+function buildTaskEdits() {
+  document.getElementById('taskEditList').innerHTML = D.tasks.map(t => `
+    <div class="tedit" id="te_${t.id}">
+      <div class="tedit-head" onclick="this.parentElement.classList.toggle('open')">
+        <span>${t.name}</span><span>▾</span>
+      </div>
+      <div class="tedit-body">
+        <div class="sg"><label>الاسم</label><input id="tn_${t.id}" value="${t.name.replace(/"/g,'&quot;')}"></div>
+        <div class="sg"><label>الوقت</label><input id="tt_${t.id}" value="${(t.time||'').replace(/"/g,'&quot;')}"></div>
+        <div class="sg"><label>التفاصيل (سطر لكل بند)</label><textarea id="ts_${t.id}" rows="3">${(t.subs||[]).join('\n')}</textarea></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function saveTaskEdits() {
+  D.tasks.forEach(t => {
+    const n = document.getElementById('tn_'+t.id);
+    const ti = document.getElementById('tt_'+t.id);
+    const su = document.getElementById('ts_'+t.id);
+    if (n) t.name = n.value;
+    if (ti) t.time = ti.value;
+    if (su) t.subs = su.value.split('\n').filter(s=>s.trim());
+  });
+  save(); renderTasks(); showToast('✅ تم حفظ المهام');
+}
+
+const DAY_NAMES_FULL = {0:'الأحد',1:'الاثنين',2:'الثلاثاء',3:'الأربعاء',4:'الخميس',5:'الجمعة',6:'السبت'};
+
+function buildWeeklyEdits() {
+  document.getElementById('weeklyEditList').innerHTML = [0,1,2,3,4,5,6].map(dow => {
+    const items = (D.weekly||{})[dow] || [];
+    return `<div class="sg">
+      <label>${DAY_NAMES_FULL[dow]}</label>
+      <textarea id="wd_${dow}" rows="${Math.max(2,items.length+1)}">${items.map(i=>`${i.time} | ${i.desc}`).join('\n')}</textarea>
+      <div class="sg-hint">صيغة كل سطر: الوقت | الوصف</div>
+    </div>`;
+  }).join('');
+}
+
+function saveWeekly() {
+  D.weekly = {};
+  [0,1,2,3,4,5,6].forEach(dow => {
+    const el = document.getElementById('wd_'+dow);
+    if (!el) return;
+    D.weekly[dow] = el.value.split('\n').filter(l=>l.includes('|')).map(l => {
+      const [time,...rest] = l.split('|');
+      return { time: time.trim(), desc: rest.join('|').trim() };
+    }).filter(i=>i.desc);
+  });
+  save(); renderDaySpecial(); showToast('✅ تم حفظ الجدول');
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════
+load();
+checkReset();
+renderAll();
+
+setInterval(() => {
+  checkReset();
+  renderHero();
+  renderStreak();
+}, 60000);
+</script>
+</body>
+</html>
